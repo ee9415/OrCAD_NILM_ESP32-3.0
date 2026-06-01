@@ -1,0 +1,163 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 1rem 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 860px; }
+th { background: var(--color-background-secondary); color: var(--color-text-secondary); font-weight: 500; font-size: 12px; padding: 10px 12px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--color-background-secondary); }
+.model { font-weight: 500; font-size: 13px; white-space: nowrap; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; margin-bottom: 4px; }
+.b-blue { background: #E6F1FB; color: #0C447C; }
+.b-teal { background: #E1F5EE; color: #085041; }
+.b-purple { background: #EEEDFE; color: #3C3489; }
+.b-coral { background: #FAECE7; color: #712B13; }
+.b-amber { background: #FAEEDA; color: #633806; }
+.b-green { background: #EAF3DE; color: #27500A; }
+@media (prefers-color-scheme: dark) {
+  .b-blue { background: #0C447C; color: #B5D4F4; }
+  .b-teal { background: #085041; color: #9FE1CB; }
+  .b-purple { background: #3C3489; color: #CECBF6; }
+  .b-coral { background: #712B13; color: #F5C4B3; }
+  .b-amber { background: #633806; color: #FAC775; }
+  .b-green { background: #27500A; color: #C0DD97; }
+}
+.chip { font-size: 11px; color: var(--color-text-secondary); }
+.section-header td { background: var(--color-background-tertiary); font-weight: 500; font-size: 12px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 12px; }
+</style>
+<div class="wrap">
+<table>
+<thead>
+<tr>
+  <th style="min-width:110px;">모델</th>
+  <th>CPU</th>
+  <th>RAM</th>
+  <th>플래시</th>
+  <th>Wi-Fi</th>
+  <th>블루투스</th>
+  <th>기타 통신</th>
+  <th>GPIO</th>
+  <th>특징 / 용도</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="section-header"><td colspan="9">— 듀얼코어 메인스트림 라인</td></tr>
+
+<tr>
+  <td><div class="model">ESP32</div><div class="chip">Xtensa LX6</div></td>
+  <td>240 MHz × 2</td>
+  <td>520 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 GHz</span></td>
+  <td><span class="badge b-teal">BT 4.2 + BLE</span></td>
+  <td>CAN, I²S, SPI×3, I²C×2, UART×3, Touch×10</td>
+  <td>34</td>
+  <td>범용 IoT 기준 모델. 가장 풍부한 주변기기. 성숙한 생태계.</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-S2</div><div class="chip">Xtensa LX7</div></td>
+  <td>240 MHz × 1</td>
+  <td>320 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 GHz</span></td>
+  <td>없음</td>
+  <td>USB OTG (Full Speed), Touch×14, RMT, DAC×2</td>
+  <td>43</td>
+  <td>USB 기기 구현 특화. 싱글코어라 저전력. 보안 강화(RSA-3072, SHA-512).</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-S3</div><div class="chip">Xtensa LX7</div></td>
+  <td>240 MHz × 2</td>
+  <td>512 KB SRAM</td>
+  <td>외장 (SPI/QSPI)</td>
+  <td><span class="badge b-blue">2.4 GHz</span></td>
+  <td><span class="badge b-teal">BLE 5.0</span></td>
+  <td>USB OTG, AI벡터명령, Touch×14, I²S×2</td>
+  <td>45</td>
+  <td>AI/ML 추론(TFLite) + USB 겸비. 카메라 인터페이스(DVP/MIPI). 최신 주력 모델.</td>
+</tr>
+
+<tr class="section-header"><td colspan="9">— 저전력 / 싱글코어 라인</td></tr>
+
+<tr>
+  <td><div class="model">ESP32-C3</div><div class="chip">RISC-V 32bit</div></td>
+  <td>160 MHz × 1</td>
+  <td>400 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 GHz</span></td>
+  <td><span class="badge b-teal">BLE 5.0</span></td>
+  <td>USB Serial/JTAG, SPI×2, I²S, TWAI(CAN)</td>
+  <td>22</td>
+  <td>RISC-V 첫 모델. 저가·소형. Wi-Fi+BLE 동시 지원. 보안칩 내장.</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-C6</div><div class="chip">RISC-V 32bit</div></td>
+  <td>160 MHz HP + 20 MHz LP</td>
+  <td>512 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 GHz Wi-Fi 6</span></td>
+  <td><span class="badge b-teal">BLE 5.3</span></td>
+  <td><span class="badge b-amber">Zigbee / Thread</span> + Matter, IEEE 802.15.4</td>
+  <td>30</td>
+  <td>스마트홈 프로토콜 올인원. Wi-Fi 6(HE) + Matter/Thread 공식 지원.</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-C5</div><div class="chip">RISC-V 32bit</div></td>
+  <td>240 MHz × 1</td>
+  <td>512 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 / 5 GHz 듀얼밴드</span></td>
+  <td><span class="badge b-teal">BLE 5.0</span></td>
+  <td>IEEE 802.15.4 (Zigbee/Thread)</td>
+  <td>35</td>
+  <td>Espressif 최초 듀얼밴드(2.4+5 GHz) Wi-Fi 6 지원 RISC-V 칩.</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-C2</div><div class="chip">RISC-V 32bit</div></td>
+  <td>120 MHz × 1</td>
+  <td>272 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td><span class="badge b-blue">2.4 GHz</span></td>
+  <td><span class="badge b-teal">BLE 5.0</span></td>
+  <td>UART, SPI, I²C, I²S, RMT</td>
+  <td>14</td>
+  <td>초소형·초저가 라인. 대량 양산 IoT 노드 전용. 최소 기능 집약.</td>
+</tr>
+
+<tr class="section-header"><td colspan="9">— 초저전력 / 특수 목적 라인</td></tr>
+
+<tr>
+  <td><div class="model">ESP32-H2</div><div class="chip">RISC-V 32bit</div></td>
+  <td>96 MHz × 1</td>
+  <td>320 KB SRAM</td>
+  <td>외장 (SPI)</td>
+  <td>없음</td>
+  <td><span class="badge b-teal">BLE 5.3</span></td>
+  <td><span class="badge b-amber">Zigbee / Thread</span> + Matter, IEEE 802.15.4</td>
+  <td>19</td>
+  <td>Wi-Fi 없이 저전력 메시 네트워크 전용. 배터리 구동 스마트홈 디바이스.</td>
+</tr>
+
+<tr>
+  <td><div class="model">ESP32-P4</div><div class="chip">RISC-V 32bit HP</div></td>
+  <td>400 MHz × 2 + 40 MHz LP</td>
+  <td>768 KB SRAM</td>
+  <td>외장 대용량</td>
+  <td>별도 콤보칩 필요</td>
+  <td>별도 콤보칩 필요</td>
+  <td>MIPI DSI/CSI, USB 2.0 OTG HS, H.264</td>
+  <td>54</td>
+  <td>고성능 HMI·영상처리 전용. 화면 구동·카메라·코덱 내장. 2024 신규.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
